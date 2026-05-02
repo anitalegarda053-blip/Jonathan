@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #2D2C2A;
+  --color-accent: #B06D50;
+  --color-sage: #5A5A40;
+  --color-surface: #F8F7F2;
+  --color-border: #5A5A40/10;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-primary bg-surface selection:bg-accent/20 transition-colors duration-500;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+.natural-grid {
+  background-color: #F8F7F2;
+  background-image: radial-gradient(#5A5A40 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  background-opacity: 0.05;
+}
+
+.mono-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.2em] text-sage/70;
+}
+
+.glass-panel {
+  @apply bg-white/40 backdrop-blur-sm border border-sage/5;
+}
